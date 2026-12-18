@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>Welcome, {{ user["username"] }}</h2>
+
+    <p>You have successfully logged in.</p>
+
+    <hr>
+
+    <h3>Account Information</h3>
+
+    <p>
+        <strong>User ID:</strong>
+        {{ user["user_id"] }}
+    </p>
+
+    <p>
+        <strong>Username:</strong>
+        {{ user["username"] }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ user["email"] }}
+    </p>
+
+    <p>
+        <strong>Role:</strong>
+        {{ user["role"] }}
+    </p>
+
+    {% if user["role"] == "Admin" %}
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="secondary-button">
+        Admin Dashboard
+    </a>
+
+    {% endif %}
+
+    <form method="POST"
+          action="{{ url_for('logout') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit">
+            Logout
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

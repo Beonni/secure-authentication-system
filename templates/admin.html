@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <div class="admin-header">
+
+        <h2>Admin Dashboard</h2>
+
+        <p>Welcome, {{ current_user["username"] }}</p>
+
+        <p>Role: Administrator</p>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Accounts</h3>
+            <strong>{{ total_users }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Administrators</h3>
+            <strong>{{ total_admins }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Regular Users</h3>
+            <strong>{{ total_regular_users }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Locked Accounts</h3>
+            <strong>{{ total_locked }}</strong>
+        </div>
+
+    </div>
+
+    <div class="management-card">
+
+        <h2>User Management</h2>
+
+        <p>View user accounts and manage access roles.</p>
+
+        <div class="table-wrapper">
+
+            <table class="user-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Failed Attempts</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td>{{ user["user_id"] }}</td>
+
+                        <td>{{ user["username"] }}</td>
+
+                        <td>{{ user["email"] }}</td>
+
+                        <td>
+
+                            {% if user["role"] == "Admin" %}
+
+                            <span class="role-admin">
+                                Admin
+                            </span>
+
+                            {% else %}
+
+                            <span class="role-user">
+                                User
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ user["failed_attempts"] }}</td>
+
+                        <td>
+
+                            {% if user["is_locked"] %}
+
+                            <span class="status-locked">
+                                Locked
+                            </span>
+
+                            {% else %}
+
+                            <span class="status-active">
+                                Active
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if user["user_id"] ==
+                                  current_user["user_id"] %}
+
+                            <span class="security-note">
+                                Current Admin
+                            </span>
+
+                            {% else %}
+
+                            <form method="POST"
+                                  class="role-form"
+                                  action="{{ url_for(
+                                      'update_role',
+                                      user_id=user['user_id']
+                                  ) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <select name="role">
+
+                                    <option value="User"
+                                        {% if user["role"] == "User" %}
+                                        selected
+                                        {% endif %}>
+                                        User
+                                    </option>
+
+                                    <option value="Admin"
+                                        {% if user["role"] == "Admin" %}
+                                        selected
+                                        {% endif %}>
+                                        Admin
+                                    </option>
+
+                                </select>
+
+                                <button type="submit"
+                                        class="small-button">
+                                    Update
+                                </button>
+
+                            </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="admin-actions">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="secondary-button">
+            My Account
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

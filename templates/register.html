@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>Create Account</h2>
+    <p>Register a new user account</p>
+
+    <form method="POST"
+          action="{{ url_for('register') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               placeholder="Enter username"
+               minlength="3"
+               maxlength="30"
+               autocomplete="username"
+               required>
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               placeholder="Enter email"
+               maxlength="254"
+               autocomplete="email"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter password"
+               minlength="12"
+               maxlength="128"
+               autocomplete="new-password"
+               required>
+
+        <label>Confirm Password</label>
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm password"
+               minlength="12"
+               maxlength="128"
+               autocomplete="new-password"
+               required>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <div class="security-note">
+        Passwords are protected using
+        PBKDF2-HMAC-SHA256.
+    </div>
+
+    <p class="security-note">
+        Already have an account?
+        <a href="{{ url_for('login') }}">
+            Login here
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}
